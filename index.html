@@ -1,0 +1,1128 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>THE Boost — Studio Digital Genève</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,600&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet">
+<style>
+/* ─── TOKENS ────────────────────────────────────── */
+:root {
+  --rose:       #C4275A;
+  --rose-deep:  #A01E47;
+  --rose-light: #FDEEF3;
+  --rose-soft:  #F5C8D8;
+  --white:      #FFFFFF;
+  --cream:      #FDF8FA;
+  --grey-light: #F0E8EC;
+  --grey-mid:   #8A7580;
+  --grey-dark:  #3D2830;
+  --ink:        #1A0F13;
+  --serif: 'Cormorant Garamond', Georgia, serif;
+  --sans:  'DM Sans', system-ui, sans-serif;
+  --nav-h: 80px;
+}
+
+/* ─── RESET ─────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; font-size: 16px; }
+body { font-family: var(--sans); color: var(--ink); background: var(--white); overflow-x: hidden; -webkit-font-smoothing: antialiased; }
+img { display: block; max-width: 100%; }
+a { color: inherit; text-decoration: none; }
+ul { list-style: none; }
+
+/* ─── TYPOGRAPHY ────────────────────────────────── */
+.display { font-family: var(--serif); font-weight: 600; line-height: 1.0; letter-spacing: -0.02em; }
+.display-xl  { font-size: clamp(3.5rem, 8vw, 8rem); }
+.display-lg  { font-size: clamp(2.8rem, 5vw, 5.5rem); }
+.display-md  { font-size: clamp(2rem, 3.5vw, 3.5rem); }
+.display-sm  { font-size: clamp(1.6rem, 2.5vw, 2.5rem); }
+.label { font-family: var(--sans); font-size: 0.72rem; font-weight: 500; letter-spacing: 0.2em; text-transform: uppercase; color: var(--grey-mid); }
+.body-lg { font-size: 1.125rem; line-height: 1.75; color: var(--grey-mid); }
+.body-md { font-size: 1rem; line-height: 1.7; color: var(--grey-mid); }
+
+/* ─── LAYOUT ────────────────────────────────────── */
+.container { max-width: 1280px; margin-inline: auto; padding-inline: clamp(1.5rem, 5vw, 5rem); }
+.section { padding-block: clamp(5rem, 10vw, 10rem); }
+
+/* ─── SECTION LABEL ────────────────────────────── */
+.section-label { display: flex; align-items: center; gap: 0.75rem; margin-bottom: 1.5rem; }
+.section-label-line { width: 24px; height: 1px; background: var(--rose); }
+
+/* ─── PILL ─────────────────────────────────────── */
+.pill { display: inline-block; font-size: 0.7rem; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; padding: 0.35rem 0.9rem; border-radius: 100px; border: 1px solid var(--rose-soft); color: var(--rose); background: var(--rose-light); }
+
+/* ─── BUTTONS ───────────────────────────────────── */
+.btn { display: inline-flex; align-items: center; gap: 0.6rem; font-family: var(--sans); font-size: 0.875rem; font-weight: 500; letter-spacing: 0.04em; border: none; cursor: pointer; transition: all 0.3s cubic-bezier(0.4,0,0.2,1); position: relative; overflow: hidden; }
+.btn::after { content: ''; position: absolute; inset: 0; background: rgba(255,255,255,0.15); transform: translateX(-110%); transition: transform 0.4s cubic-bezier(0.4,0,0.2,1); }
+.btn:hover::after { transform: translateX(0); }
+.btn-primary { background: var(--rose); color: var(--white); padding: 1rem 2rem; border-radius: 100px; }
+.btn-primary:hover { background: var(--rose-deep); transform: translateY(-2px); box-shadow: 0 12px 32px rgba(196,39,90,0.3); }
+.btn-outline { background: transparent; color: var(--rose); padding: 0.85rem 1.8rem; border-radius: 100px; border: 1.5px solid var(--rose); }
+.btn-outline:hover { background: var(--rose); color: var(--white); transform: translateY(-2px); }
+.btn-ghost { background: transparent; color: var(--ink); padding: 0.85rem 0; border-bottom: 1.5px solid var(--rose); border-radius: 0; font-size: 0.9rem; }
+.btn-ghost:hover { color: var(--rose); gap: 1rem; }
+.btn-white { background: var(--white); color: var(--rose); padding: 1rem 2.5rem; border-radius: 100px; font-family: var(--sans); font-size: 0.9rem; font-weight: 500; display: inline-flex; align-items: center; gap: 0.6rem; border: none; cursor: pointer; transition: all 0.3s; }
+.btn-white:hover { transform: translateY(-2px); box-shadow: 0 16px 40px rgba(0,0,0,0.2); }
+
+/* ─── NAV ───────────────────────────────────────── */
+nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; height: var(--nav-h); display: flex; align-items: center; transition: background 0.4s, box-shadow 0.4s; }
+nav.scrolled { background: rgba(253,238,243,0.92); backdrop-filter: blur(16px); box-shadow: 0 1px 0 rgba(196,39,90,0.08); }
+.nav-inner { display: flex; align-items: center; justify-content: space-between; width: 100%; }
+.nav-links { display: flex; align-items: center; gap: 2.5rem; }
+.nav-links a { font-size: 0.875rem; font-weight: 400; color: var(--grey-dark); transition: color 0.2s; position: relative; }
+.nav-links a::after { content: ''; position: absolute; bottom: -3px; left: 0; width: 0; height: 1.5px; background: var(--rose); transition: width 0.3s; }
+.nav-links a:hover { color: var(--rose); }
+.nav-links a:hover::after { width: 100%; }
+
+/* NAV LOGO IMG */
+.nav-logo-img { height: 40px; width: auto; object-fit: contain; }
+
+.hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; padding: 0.5rem; background: none; border: none; }
+.hamburger span { display: block; width: 24px; height: 1.5px; background: var(--ink); transition: all 0.3s; }
+.mobile-menu { display: none; position: fixed; inset: 0; background: var(--rose-light); z-index: 99; flex-direction: column; align-items: center; justify-content: center; gap: 2.5rem; opacity: 0; pointer-events: none; transition: opacity 0.3s; }
+.mobile-menu.open { opacity: 1; pointer-events: all; display: flex; }
+.mobile-menu a { font-family: var(--serif); font-size: clamp(2rem,6vw,3rem); color: var(--ink); transition: color 0.2s; }
+.mobile-menu a:hover { color: var(--rose); }
+
+/* ─── HERO ──────────────────────────────────────── */
+#hero { min-height: 100svh; background: var(--rose-light); display: flex; flex-direction: column; justify-content: flex-end; padding-top: var(--nav-h); position: relative; overflow: hidden; }
+
+.hero-blob { position: absolute; border-radius: 50%; filter: blur(80px); opacity: 0.5; animation: blobFloat 8s ease-in-out infinite; pointer-events: none; }
+.hero-blob-1 { width: 55vw; height: 55vw; background: radial-gradient(circle, rgba(196,39,90,0.18), transparent 70%); top: -15%; right: -10%; animation-delay: 0s; }
+.hero-blob-2 { width: 40vw; height: 40vw; background: radial-gradient(circle, rgba(245,200,216,0.6), transparent 70%); bottom: 5%; left: -8%; animation-delay: -4s; }
+@keyframes blobFloat { 0%,100%{ transform:translate(0,0) scale(1); } 50%{ transform:translate(2%,3%) scale(1.05); } }
+
+/* ─── FLOATING LOGO BUBBLE ──────────────────────── */
+/* The actual PNG logo floating in hero */
+.hero-logo-float {
+  position: absolute;
+  right: 8%;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 3;
+  animation: logoFloat 7s ease-in-out infinite;
+  pointer-events: none;
+  filter: drop-shadow(0 24px 48px rgba(196,39,90,0.18));
+}
+.hero-logo-float img {
+  width: clamp(220px, 30vw, 420px);
+  height: auto;
+  border-radius: 32px;
+}
+@keyframes logoFloat {
+  0%,100% { transform: translateY(-50%) rotate(-1.5deg) scale(1); }
+  33%      { transform: translateY(calc(-50% - 18px)) rotate(1deg) scale(1.02); }
+  66%      { transform: translateY(calc(-50% + 10px)) rotate(-0.5deg) scale(0.99); }
+}
+
+/* Small orbiting bubble decorations */
+.orbit-bubble {
+  position: absolute;
+  background: rgba(255,255,255,0.65);
+  border-radius: 50% 50% 50% 0 / 60% 60% 40% 40%;
+  backdrop-filter: blur(4px);
+  animation: orbitDrift 5s ease-in-out infinite;
+}
+.orbit-bubble:nth-child(1) { width: 52px; height: 52px; top: 18%; right: 28%; animation-delay: -1s; }
+.orbit-bubble:nth-child(2) { width: 28px; height: 28px; top: 65%; right: 36%; animation-delay: -2.5s; opacity: 0.7; }
+.orbit-bubble:nth-child(3) { width: 18px; height: 18px; top: 40%; right: 40%; animation-delay: -0.5s; opacity: 0.5; }
+@keyframes orbitDrift { 0%,100%{ transform:translateY(0) rotate(-3deg); } 50%{ transform:translateY(-14px) rotate(3deg); } }
+
+.hero-content { position: relative; z-index: 2; padding-block: clamp(3rem,6vw,6rem); max-width: 58%; }
+.hero-eyebrow { display: flex; align-items: center; gap: 1rem; margin-bottom: 2rem; opacity: 0; animation: fadeUp 0.8s 0.2s forwards; }
+.hero-eyebrow-line { width: 32px; height: 1px; background: var(--rose); }
+.hero-headline { margin-bottom: 1.5rem; opacity: 0; animation: fadeUp 0.8s 0.4s forwards; }
+.hero-headline .line-serif { display: block; font-family: var(--serif); font-size: clamp(3.5rem,8vw,8.5rem); font-weight: 600; line-height: 0.9; color: var(--rose); letter-spacing: -0.03em; }
+.hero-headline .line-light { display: block; font-family: var(--serif); font-size: clamp(3rem,7vw,7.5rem); font-weight: 300; font-style: italic; line-height: 1.0; color: var(--ink); letter-spacing: -0.02em; }
+.hero-sub { max-width: 440px; font-size: 1.05rem; line-height: 1.75; color: var(--grey-mid); margin-bottom: 2.5rem; opacity: 0; animation: fadeUp 0.8s 0.6s forwards; }
+.hero-cta-row { display: flex; align-items: center; gap: 1.5rem; flex-wrap: wrap; opacity: 0; animation: fadeUp 0.8s 0.8s forwards; }
+
+@keyframes fadeUp { from{ opacity:0; transform:translateY(24px); } to{ opacity:1; transform:translateY(0); } }
+
+/* ─── MARQUEE SERVICES STRIP ─────────────────────── */
+.marquee-strip {
+  position: relative;
+  z-index: 2;
+  border-top: 1px solid rgba(196,39,90,0.12);
+  padding-block: 1.25rem;
+  background: rgba(253,238,243,0.6);
+  backdrop-filter: blur(8px);
+  overflow: hidden;
+  opacity: 0;
+  animation: fadeUp 0.8s 1s forwards;
+}
+.marquee-track {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  white-space: nowrap;
+  animation: marqueeScroll 22s linear infinite;
+  width: max-content;
+}
+.marquee-track:hover { animation-play-state: paused; }
+.marquee-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 1.25rem;
+  padding-inline: 2rem;
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--grey-mid);
+  transition: color 0.2s;
+}
+.marquee-item:hover { color: var(--rose); }
+.marquee-dot { width: 5px; height: 5px; border-radius: 50%; background: var(--rose); opacity: 0.5; flex-shrink: 0; }
+@keyframes marqueeScroll { from{ transform:translateX(0); } to{ transform:translateX(-50%); } }
+
+/* ─── ABOUT ─────────────────────────────────────── */
+#about { background: var(--white); }
+.about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(3rem,6vw,8rem); align-items: center; }
+.about-headline { margin-bottom: 2rem; }
+.about-headline em { font-style: italic; color: var(--rose); }
+.about-body { margin-bottom: 2.5rem; }
+.about-stats { display: flex; gap: 3rem; padding-top: 2.5rem; border-top: 1px solid var(--grey-light); }
+.stat-num { font-family: var(--serif); font-size: 3rem; font-weight: 600; color: var(--rose); line-height: 1; }
+.stat-label { font-size: 0.8rem; color: var(--grey-mid); margin-top: 0.4rem; letter-spacing: 0.04em; }
+.about-right { position: relative; display: flex; align-items: center; justify-content: center; }
+.about-visual { position: relative; width: 100%; max-width: 400px; aspect-ratio: 3/4; }
+.about-card-main { position: absolute; inset: 0; border-radius: 24px; background: linear-gradient(135deg, var(--rose-light) 0%, var(--rose-soft) 100%); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1.5rem; overflow: hidden; }
+.about-big-bubble { width: 120px; height: 120px; background: rgba(255,255,255,0.8); border-radius: 50% 50% 50% 0 / 60% 60% 40% 40%; display: flex; align-items: flex-end; justify-content: center; padding-bottom: 28px; font-family: var(--sans); font-size: 0.6rem; letter-spacing: 0.25em; color: var(--grey-mid); font-weight: 300; animation: orbitDrift 6s ease-in-out infinite; }
+.about-brand-name { font-family: var(--serif); font-size: 3rem; font-weight: 600; color: var(--rose); letter-spacing: -0.02em; }
+.about-card-float { position: absolute; bottom: -1.5rem; right: -1.5rem; width: 160px; background: var(--white); border-radius: 16px; padding: 1.25rem; box-shadow: 0 20px 60px rgba(196,39,90,0.12); z-index: 2; }
+.float-tag { margin-bottom: 0.75rem; }
+.float-value { font-family: var(--serif); font-size: 2rem; font-weight: 600; color: var(--rose); line-height: 1; }
+.float-desc { font-size: 0.75rem; color: var(--grey-mid); margin-top: 0.25rem; }
+
+/* ─── FOUNDER SECTION ────────────────────────────── */
+#founder { background: var(--ink); overflow: hidden; }
+.founder-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0;
+  align-items: stretch;
+  min-height: 680px;
+}
+.founder-photo-col {
+  position: relative;
+  overflow: hidden;
+}
+.founder-photo-wrap {
+  position: relative;
+  height: 100%;
+  min-height: 560px;
+}
+.founder-photo-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  display: block;
+  filter: contrast(1.05) saturate(1.05);
+}
+/* Rose overlay tint bottom */
+.founder-photo-wrap::after {
+  content: '';
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  height: 40%;
+  background: linear-gradient(to top, rgba(26,15,19,0.7), transparent);
+  pointer-events: none;
+}
+/* Floating name badge */
+.founder-badge {
+  position: absolute;
+  bottom: 2rem; left: 2rem;
+  background: rgba(253,238,243,0.12);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(253,238,243,0.2);
+  border-radius: 16px;
+  padding: 1rem 1.5rem;
+  z-index: 2;
+}
+.founder-badge-name {
+  font-family: var(--serif);
+  font-size: 1.3rem;
+  font-weight: 600;
+  color: var(--white);
+  line-height: 1;
+}
+.founder-badge-role {
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--rose-soft);
+  margin-top: 0.35rem;
+}
+
+/* Rose bubble deco on photo */
+.founder-bubble-deco {
+  position: absolute;
+  top: 2rem; right: 2rem;
+  width: 56px; height: 56px;
+  background: rgba(196,39,90,0.25);
+  border-radius: 50% 50% 50% 0 / 60% 60% 40% 40%;
+  animation: orbitDrift 6s ease-in-out infinite;
+  z-index: 2;
+}
+
+.founder-content-col {
+  padding: clamp(3rem, 5vw, 6rem);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  position: relative;
+}
+/* Subtle rose arc background */
+.founder-content-col::before {
+  content: '';
+  position: absolute;
+  top: -20%; right: -30%;
+  width: 60%; height: 80%;
+  background: radial-gradient(circle, rgba(196,39,90,0.08), transparent 70%);
+  pointer-events: none;
+}
+.founder-label { margin-bottom: 2rem; }
+.founder-label .label { color: rgba(253,238,243,0.35); }
+.founder-label .section-label-line { background: rgba(253,238,243,0.2); }
+
+.founder-headline {
+  font-family: var(--serif);
+  font-size: clamp(2.2rem, 4vw, 3.8rem);
+  font-weight: 600;
+  color: var(--white);
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  margin-bottom: 1.75rem;
+}
+.founder-headline em { font-style: italic; color: var(--rose-soft); }
+
+.founder-bio {
+  font-size: 1rem;
+  line-height: 1.8;
+  color: rgba(255,255,255,0.55);
+  margin-bottom: 1.5rem;
+  max-width: 480px;
+}
+.founder-bio strong { color: rgba(255,255,255,0.85); font-weight: 500; }
+
+.founder-values {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-bottom: 2.5rem;
+}
+.founder-value-tag {
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--rose-soft);
+  padding: 0.4rem 1rem;
+  border: 1px solid rgba(196,39,90,0.3);
+  border-radius: 100px;
+  background: rgba(196,39,90,0.08);
+  transition: all 0.2s;
+}
+.founder-value-tag:hover { background: rgba(196,39,90,0.2); border-color: rgba(196,39,90,0.5); }
+
+.founder-signature {
+  font-family: var(--serif);
+  font-size: 2rem;
+  font-style: italic;
+  font-weight: 400;
+  color: var(--rose);
+  opacity: 0.8;
+  margin-top: auto;
+  padding-top: 2rem;
+  border-top: 1px solid rgba(255,255,255,0.07);
+}
+
+@media (max-width: 768px) {
+  .founder-grid { grid-template-columns: 1fr; }
+  .founder-photo-wrap { min-height: 420px; }
+  .founder-content-col { padding: clamp(2rem, 5vw, 3rem); }
+  .founder-headline { font-size: clamp(2rem, 6vw, 2.8rem); }
+}
+
+/* ─── SERVICES ──────────────────────────────────── */
+#services { background: var(--cream); }
+.services-header { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: end; margin-bottom: clamp(3rem,6vw,6rem); }
+.services-header-right { display: flex; flex-direction: column; align-items: flex-end; gap: 1.5rem; }
+.services-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 1.5px; background: var(--rose-soft); border: 1.5px solid var(--rose-soft); border-radius: 24px; overflow: hidden; }
+.service-card { background: var(--white); padding: clamp(2rem,3vw,3rem); display: flex; flex-direction: column; gap: 1.5rem; transition: background 0.3s, transform 0.3s; cursor: default; position: relative; overflow: hidden; }
+.service-card::before { content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 3px; background: var(--rose); transform: scaleX(0); transform-origin: left; transition: transform 0.4s cubic-bezier(0.4,0,0.2,1); }
+.service-card:hover { background: var(--rose-light); }
+.service-card:hover::before { transform: scaleX(1); }
+.service-icon { width: 48px; height: 48px; border-radius: 50% 50% 50% 0 / 60% 60% 40% 40%; background: var(--rose-light); display: flex; align-items: center; justify-content: center; transition: background 0.3s; }
+.service-card:hover .service-icon { background: var(--rose); }
+.service-card:hover .service-icon svg { stroke: var(--white); }
+.service-icon svg { width: 20px; height: 20px; stroke: var(--rose); fill: none; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; transition: stroke 0.3s; }
+.service-name { font-family: var(--serif); font-size: 1.5rem; font-weight: 600; color: var(--ink); line-height: 1.2; }
+.service-desc { font-size: 0.875rem; line-height: 1.7; color: var(--grey-mid); flex: 1; }
+.service-arrow { width: 32px; height: 32px; border-radius: 50%; border: 1px solid var(--rose-soft); display: flex; align-items: center; justify-content: center; transition: all 0.3s; align-self: flex-start; }
+.service-card:hover .service-arrow { background: var(--rose); border-color: var(--rose); }
+.service-card:hover .service-arrow svg { stroke: white; }
+.service-arrow svg { width: 14px; height: 14px; stroke: var(--rose); fill: none; stroke-width: 2; stroke-linecap: round; }
+.service-card-wide { grid-column: span 2; flex-direction: row; align-items: center; gap: 3rem; }
+.service-card-wide .service-desc { flex: 1; }
+
+/* ─── MARQUEE BRANDS / KEYWORDS ──────────────────── */
+.marquee-brands {
+  background: var(--ink);
+  padding-block: 1.5rem;
+  overflow: hidden;
+}
+.marquee-brands .marquee-track {
+  animation: marqueeScroll 18s linear infinite;
+}
+.marquee-brands .marquee-item {
+  color: rgba(255,255,255,0.3);
+  font-size: 0.8rem;
+  letter-spacing: 0.18em;
+}
+.marquee-brands .marquee-item:hover { color: var(--rose-soft); }
+.marquee-brands .marquee-dot { background: var(--rose); opacity: 0.4; }
+
+/* ─── PORTFOLIO ─────────────────────────────────── */
+#portfolio { background: var(--white); }
+.portfolio-header { display: flex; align-items: flex-end; justify-content: space-between; margin-bottom: clamp(3rem,5vw,5rem); gap: 2rem; }
+.portfolio-grid { display: grid; grid-template-columns: repeat(12,1fr); grid-template-rows: auto; gap: 1.5rem; }
+.project-card { background: var(--grey-light); border-radius: 20px; overflow: hidden; position: relative; cursor: pointer; aspect-ratio: 4/3; display: flex; flex-direction: column; justify-content: flex-end; }
+.project-card:nth-child(1) { grid-column: span 7; }
+.project-card:nth-child(2) { grid-column: span 5; }
+.project-card:nth-child(3) { grid-column: span 4; }
+.project-card:nth-child(4) { grid-column: span 8; }
+.project-bg { position: absolute; inset: 0; transition: transform 0.6s cubic-bezier(0.4,0,0.2,1); }
+.project-card:hover .project-bg { transform: scale(1.05); }
+.project-card:nth-child(1) .project-bg { background: linear-gradient(135deg,#2D1A20 0%,#4A2535 100%); }
+.project-card:nth-child(2) .project-bg { background: linear-gradient(135deg,#C4275A 0%,#8C1A3F 100%); }
+.project-card:nth-child(3) .project-bg { background: linear-gradient(135deg,#FDEEF3 0%,#F5C8D8 100%); }
+.project-card:nth-child(4) .project-bg { background: linear-gradient(135deg,#1A0F13 0%,#3D2830 100%); }
+.project-mock { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; opacity: 0.3; }
+.project-mock-inner { font-family: var(--serif); font-size: clamp(2rem,5vw,5rem); font-weight: 600; color: rgba(255,255,255,0.6); }
+.project-card:nth-child(3) .project-mock-inner { color: rgba(196,39,90,0.5); }
+.project-overlay { position: absolute; inset: 0; background: linear-gradient(to top, rgba(26,15,19,0.85) 0%, transparent 55%); opacity: 0; transition: opacity 0.4s; }
+.project-card:hover .project-overlay { opacity: 1; }
+.project-info { position: relative; z-index: 2; padding: 1.5rem; transform: translateY(8px); opacity: 0; transition: all 0.4s cubic-bezier(0.4,0,0.2,1); }
+.project-card:hover .project-info { opacity: 1; transform: translateY(0); }
+.project-category { font-size: 0.65rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--rose-soft); margin-bottom: 0.35rem; }
+.project-name { font-family: var(--serif); font-size: 1.4rem; font-weight: 600; color: var(--white); line-height: 1.2; }
+.portfolio-notice { margin-top: 3rem; padding: 1.5rem 2rem; background: var(--rose-light); border-radius: 16px; border-left: 3px solid var(--rose); display: flex; align-items: center; gap: 1rem; }
+.portfolio-notice p { font-size: 0.875rem; color: var(--grey-mid); }
+.portfolio-notice strong { color: var(--rose); }
+
+/* ─── MARQUEE TESTIMONIAL QUOTES ─────────────────── */
+.marquee-quotes {
+  background: var(--rose-light);
+  padding-block: 1.75rem;
+  overflow: hidden;
+  border-top: 1px solid rgba(196,39,90,0.08);
+  border-bottom: 1px solid rgba(196,39,90,0.08);
+}
+.marquee-quotes .marquee-track {
+  animation: marqueeScrollReverse 30s linear infinite;
+}
+.marquee-quotes .marquee-item {
+  font-family: var(--serif);
+  font-size: 1.1rem;
+  font-style: italic;
+  font-weight: 400;
+  color: var(--grey-mid);
+  letter-spacing: 0.01em;
+  text-transform: none;
+}
+.marquee-quotes .marquee-item:hover { color: var(--rose); }
+.marquee-quotes .marquee-dot { background: var(--rose-soft); width: 6px; height: 6px; opacity: 1; }
+@keyframes marqueeScrollReverse { from{ transform:translateX(-50%); } to{ transform:translateX(0); } }
+
+/* ─── PROCESS ───────────────────────────────────── */
+#process { background: var(--ink); color: var(--white); }
+.process-header { margin-bottom: clamp(3rem,6vw,6rem); }
+.process-header .label { color: rgba(253,238,243,0.4); }
+.process-header .display-md { color: var(--white); }
+.process-header .display-md em { font-style: italic; color: var(--rose-soft); }
+.process-steps { display: grid; grid-template-columns: repeat(4,1fr); gap: 1px; background: rgba(255,255,255,0.06); border-radius: 20px; overflow: hidden; }
+.process-step { background: var(--ink); padding: clamp(2rem,3vw,3rem); display: flex; flex-direction: column; gap: 1.5rem; transition: background 0.3s; }
+.process-step:hover { background: #281620; }
+.process-num { font-family: var(--serif); font-size: 3.5rem; font-weight: 600; color: rgba(196,39,90,0.25); line-height: 1; transition: color 0.3s; }
+.process-step:hover .process-num { color: var(--rose); }
+.process-step-name { font-family: var(--serif); font-size: 1.4rem; font-weight: 500; color: var(--white); line-height: 1.2; }
+.process-step-desc { font-size: 0.875rem; line-height: 1.7; color: rgba(255,255,255,0.45); }
+
+/* ─── TESTIMONIALS ──────────────────────────────── */
+#testimonials { background: var(--rose-light); }
+.testimonials-header { text-align: center; margin-bottom: clamp(3rem,5vw,5rem); }
+.testimonials-header .display-md em { color: var(--rose); font-style: italic; }
+.testimonials-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 1.5rem; }
+.testimonial-card { background: var(--white); border-radius: 20px; padding: clamp(1.75rem,3vw,2.5rem); display: flex; flex-direction: column; gap: 1.5rem; transition: transform 0.3s, box-shadow 0.3s; }
+.testimonial-card:hover { transform: translateY(-6px); box-shadow: 0 24px 60px rgba(196,39,90,0.1); }
+.testimonial-quote-mark { font-family: var(--serif); font-size: 4rem; line-height: 1; color: var(--rose); opacity: 0.3; }
+.testimonial-text { font-family: var(--serif); font-size: 1.1rem; font-style: italic; line-height: 1.7; color: var(--grey-dark); flex: 1; }
+.testimonial-author { display: flex; align-items: center; gap: 1rem; padding-top: 1.25rem; border-top: 1px solid var(--grey-light); }
+.author-avatar { width: 42px; height: 42px; border-radius: 50% 50% 50% 0 / 60% 60% 40% 40%; background: var(--rose-soft); display: flex; align-items: center; justify-content: center; font-family: var(--serif); font-size: 1rem; font-weight: 600; color: var(--rose); }
+.author-name { font-size: 0.875rem; font-weight: 500; color: var(--ink); }
+.author-role { font-size: 0.75rem; color: var(--grey-mid); }
+
+/* ─── CTA BAND ──────────────────────────────────── */
+#cta-band { background: var(--rose); padding-block: clamp(4rem,8vw,8rem); position: relative; overflow: hidden; }
+.cta-band-blob { position: absolute; border-radius: 50%; filter: blur(80px); pointer-events: none; }
+.cta-band-blob-1 { width: 40vw; height: 40vw; background: rgba(255,255,255,0.1); top: -20%; right: -10%; }
+.cta-band-blob-2 { width: 30vw; height: 30vw; background: rgba(160,30,71,0.5); bottom: -10%; left: 5%; }
+.cta-band-inner { position: relative; z-index: 2; display: flex; align-items: center; justify-content: space-between; gap: 3rem; flex-wrap: wrap; }
+.cta-band-text .display-md { color: var(--white); line-height: 1.1; }
+.cta-band-text .display-md em { font-style: italic; opacity: 0.7; }
+.cta-band-action { display: flex; flex-direction: column; gap: 1rem; align-items: flex-start; }
+.cta-email { font-size: 0.8rem; color: rgba(255,255,255,0.7); display: flex; align-items: center; gap: 0.5rem; }
+
+/* ─── CONTACT ───────────────────────────────────── */
+#contact { background: var(--white); }
+.contact-grid { display: grid; grid-template-columns: 1fr 1.2fr; gap: clamp(3rem,6vw,8rem); align-items: start; }
+.contact-left .display-sm { margin-bottom: 1.5rem; }
+.contact-left .display-sm em { font-style: italic; color: var(--rose); }
+.contact-body { margin-bottom: 2.5rem; }
+.contact-info-item { display: flex; align-items: flex-start; gap: 1rem; margin-bottom: 1.5rem; }
+.contact-icon { width: 40px; height: 40px; border-radius: 50% 50% 50% 0 / 60% 60% 40% 40%; background: var(--rose-light); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.contact-icon svg { width: 16px; height: 16px; stroke: var(--rose); fill: none; stroke-width: 1.5; stroke-linecap: round; }
+.contact-info-label { font-size: 0.7rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--grey-mid); margin-bottom: 0.2rem; }
+.contact-info-value { font-size: 0.95rem; color: var(--ink); }
+.contact-form { display: flex; flex-direction: column; gap: 1.25rem; }
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; }
+.form-group { display: flex; flex-direction: column; gap: 0.5rem; }
+.form-label { font-size: 0.75rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--grey-mid); font-weight: 500; }
+.form-input,.form-select,.form-textarea { font-family: var(--sans); font-size: 0.95rem; color: var(--ink); background: var(--cream); border: 1.5px solid transparent; border-radius: 12px; padding: 0.9rem 1.1rem; transition: border-color 0.2s, background 0.2s; outline: none; width: 100%; appearance: none; }
+.form-input::placeholder,.form-textarea::placeholder { color: var(--grey-mid); }
+.form-input:focus,.form-select:focus,.form-textarea:focus { border-color: var(--rose); background: var(--white); }
+.form-textarea { min-height: 140px; resize: vertical; }
+.form-select { cursor: pointer; }
+.form-note { font-size: 0.75rem; color: var(--grey-mid); margin-top: 0.5rem; }
+
+/* ─── FOOTER ─────────────────────────────────────── */
+footer { background: var(--ink); color: rgba(255,255,255,0.5); padding-block: 4rem 2rem; }
+.footer-grid { display: grid; grid-template-columns: 1.5fr 1fr 1fr 1fr; gap: 3rem; padding-bottom: 3rem; border-bottom: 1px solid rgba(255,255,255,0.08); margin-bottom: 2rem; }
+.footer-brand-desc { font-size: 0.875rem; line-height: 1.7; margin-top: 1.25rem; max-width: 240px; }
+.footer-col-title { font-size: 0.7rem; font-weight: 500; letter-spacing: 0.2em; text-transform: uppercase; color: rgba(255,255,255,0.3); margin-bottom: 1.25rem; }
+.footer-links { display: flex; flex-direction: column; gap: 0.75rem; }
+.footer-links a { font-size: 0.875rem; color: rgba(255,255,255,0.5); transition: color 0.2s; }
+.footer-links a:hover { color: var(--rose-soft); }
+.footer-socials { display: flex; gap: 0.75rem; margin-top: 1.5rem; }
+.social-btn { width: 36px; height: 36px; border-radius: 50% 50% 50% 0 / 60% 60% 40% 40%; background: rgba(255,255,255,0.07); display: flex; align-items: center; justify-content: center; transition: background 0.2s; cursor: pointer; }
+.social-btn:hover { background: var(--rose); }
+.social-btn svg { width: 15px; height: 15px; stroke: rgba(255,255,255,0.6); fill: none; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.social-btn:hover svg { stroke: white; }
+.footer-logo-img { height: 36px; width: auto; object-fit: contain; filter: brightness(0) invert(1) opacity(0.4); }
+.footer-bottom { display: flex; align-items: center; justify-content: space-between; font-size: 0.75rem; flex-wrap: wrap; gap: 1rem; }
+.footer-bottom a:hover { color: var(--rose-soft); }
+
+/* ─── SCROLL ANIMATIONS ──────────────────────────── */
+.reveal { opacity: 0; transform: translateY(32px); transition: opacity 0.7s cubic-bezier(0.4,0,0.2,1), transform 0.7s cubic-bezier(0.4,0,0.2,1); }
+.reveal.visible { opacity: 1; transform: translateY(0); }
+.reveal-delay-1 { transition-delay: 0.1s; }
+.reveal-delay-2 { transition-delay: 0.2s; }
+.reveal-delay-3 { transition-delay: 0.3s; }
+.reveal-delay-4 { transition-delay: 0.4s; }
+
+/* ─── CURSOR DOT ─────────────────────────────────── */
+.cursor-dot {
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  background: var(--rose);
+  position: fixed;
+  top: 0; left: 0;
+  pointer-events: none;
+  z-index: 9999;
+  transform: translate(-50%,-50%);
+  transition: transform 0.08s linear, width 0.2s, height 0.2s, opacity 0.2s;
+  mix-blend-mode: multiply;
+}
+.cursor-ring {
+  width: 32px; height: 32px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(196,39,90,0.4);
+  position: fixed;
+  top: 0; left: 0;
+  pointer-events: none;
+  z-index: 9998;
+  transform: translate(-50%,-50%);
+  transition: transform 0.18s cubic-bezier(0.4,0,0.2,1), width 0.3s, height 0.3s, opacity 0.2s;
+}
+body:hover .cursor-dot { opacity: 1; }
+
+/* ─── RESPONSIVE ─────────────────────────────────── */
+@media (max-width: 1024px) {
+  .services-grid { grid-template-columns: repeat(2,1fr); }
+  .service-card-wide { grid-column: span 2; flex-direction: column; }
+  .process-steps { grid-template-columns: repeat(2,1fr); }
+  .testimonials-grid { grid-template-columns: 1fr 1fr; }
+  .testimonials-grid .testimonial-card:last-child { grid-column: span 2; }
+  .footer-grid { grid-template-columns: 1fr 1fr; }
+  .hero-logo-float { right: 3%; }
+  .hero-logo-float img { width: clamp(180px,22vw,300px); }
+  .hero-content { max-width: 65%; }
+}
+@media (max-width: 768px) {
+  .nav-links,.nav-links + .btn { display: none; }
+  .hamburger { display: flex; }
+  .about-grid { grid-template-columns: 1fr; }
+  .about-right { order: -1; }
+  .about-visual { max-width: 280px; margin: 0 auto; }
+  .services-header { grid-template-columns: 1fr; }
+  .services-header-right { align-items: flex-start; }
+  .services-grid { grid-template-columns: 1fr; }
+  .service-card-wide { grid-column: span 1; }
+  .portfolio-grid { grid-template-columns: 1fr; }
+  .project-card { grid-column: span 1 !important; aspect-ratio: 16/10; }
+  .process-steps { grid-template-columns: 1fr; }
+  .testimonials-grid { grid-template-columns: 1fr; }
+  .testimonials-grid .testimonial-card:last-child { grid-column: span 1; }
+  .cta-band-inner { flex-direction: column; }
+  .contact-grid { grid-template-columns: 1fr; }
+  .form-row { grid-template-columns: 1fr; }
+  .footer-grid { grid-template-columns: 1fr 1fr; }
+  .hero-logo-float { display: none; }
+  .orbit-bubble { display: none; }
+  .hero-content { max-width: 100%; }
+  .cursor-dot,.cursor-ring { display: none; }
+}
+@media (max-width: 480px) {
+  .footer-grid { grid-template-columns: 1fr; }
+  .footer-bottom { flex-direction: column; align-items: flex-start; }
+  .about-stats { flex-direction: column; gap: 1.5rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,*::before,*::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}
+</style>
+</head>
+<body>
+
+<!-- Custom cursor -->
+<div class="cursor-dot" id="cursorDot"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<!-- ─── NAV ─────────────────────────────────────── -->
+<nav id="navbar">
+  <div class="container nav-inner">
+    <a href="#hero" aria-label="THE Boost — Accueil">
+      <img src="/images/logo.png" alt="THE Boost" class="nav-logo-img" id="site-logo-nav" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+      <!-- SVG fallback -->
+      <svg style="display:none;" width="140" height="44" viewBox="0 0 140 44" fill="none">
+        <path d="M1 19 Q1 38 22 38 Q14 38 6 44 Q1 38 1 19 Q1 0 22 0 Q43 0 43 19 Q43 38 22 38" fill="rgba(196,39,90,0.08)"/>
+        <text x="22" y="23" font-family="'DM Sans',sans-serif" font-size="7" font-weight="300" fill="#8A7580" text-anchor="middle" letter-spacing="3">THE</text>
+        <text x="50" y="33" font-family="'Cormorant Garamond',serif" font-size="32" font-weight="600" fill="#C4275A" letter-spacing="-0.5">Boost</text>
+      </svg>
+    </a>
+    <ul class="nav-links">
+      <li><a href="#about">Studio</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#portfolio">Réalisations</a></li>
+      <li><a href="#process">Méthode</a></li>
+    </ul>
+    <a href="#contact" class="btn btn-primary" style="display:inline-flex;">Parlons de votre projet</a>
+    <button class="hamburger" id="hamburger" aria-label="Menu"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#about" class="mobile-link">Studio</a>
+  <a href="#services" class="mobile-link">Services</a>
+  <a href="#portfolio" class="mobile-link">Réalisations</a>
+  <a href="#process" class="mobile-link">Méthode</a>
+  <a href="#contact" class="mobile-link">Contact</a>
+</div>
+
+<!-- ─── HERO ─────────────────────────────────────── -->
+<section id="hero">
+  <div class="hero-blob hero-blob-1"></div>
+  <div class="hero-blob hero-blob-2"></div>
+
+  <!-- Floating logo PNG in hero -->
+  <div class="hero-logo-float" aria-hidden="true">
+    <img src="/images/logo.png" alt="" draggable="false" id="site-logo-hero">
+  </div>
+
+  <!-- Small orbiting bubbles -->
+  <div class="orbit-bubble" style="top:22%;right:27%;"></div>
+  <div class="orbit-bubble" style="top:62%;right:35%;"></div>
+  <div class="orbit-bubble" style="top:38%;right:42%;"></div>
+
+  <div class="container hero-content">
+    <div class="hero-eyebrow">
+      <div class="hero-eyebrow-line"></div>
+      <span class="label">Studio Digital · Genève</span>
+    </div>
+    <h1 class="hero-headline">
+      <span class="line-serif">Votre marque,</span>
+      <span class="line-light">enfin visible.</span>
+    </h1>
+    <p class="hero-sub">
+      Nous concevons et développons la présence digitale de marques qui veulent être perçues à leur juste valeur — avec soin, stratégie et une direction créative affirmée.
+    </p>
+    <div class="hero-cta-row">
+      <a href="#contact" class="btn btn-primary">Parlons de votre projet</a>
+      <a href="#portfolio" class="btn btn-ghost">Voir nos réalisations</a>
+    </div>
+  </div>
+
+  <!-- MARQUEE STRIP — services défilants -->
+  <div class="marquee-strip">
+    <div class="marquee-track" id="marqueeServices">
+      <!-- Items duplicated for seamless loop -->
+      <span class="marquee-item">Social Media <span class="marquee-dot"></span></span>
+      <span class="marquee-item">Création Web <span class="marquee-dot"></span></span>
+      <span class="marquee-item">Content Creation <span class="marquee-dot"></span></span>
+      <span class="marquee-item">Email Marketing <span class="marquee-dot"></span></span>
+      <span class="marquee-item">Stratégie Digitale <span class="marquee-dot"></span></span>
+      <span class="marquee-item">Community Management <span class="marquee-dot"></span></span>
+      <span class="marquee-item">Branding <span class="marquee-dot"></span></span>
+      <span class="marquee-item">Genève · Suisse <span class="marquee-dot"></span></span>
+      <!-- Duplicate for seamless -->
+      <span class="marquee-item">Social Media <span class="marquee-dot"></span></span>
+      <span class="marquee-item">Création Web <span class="marquee-dot"></span></span>
+      <span class="marquee-item">Content Creation <span class="marquee-dot"></span></span>
+      <span class="marquee-item">Email Marketing <span class="marquee-dot"></span></span>
+      <span class="marquee-item">Stratégie Digitale <span class="marquee-dot"></span></span>
+      <span class="marquee-item">Community Management <span class="marquee-dot"></span></span>
+      <span class="marquee-item">Branding <span class="marquee-dot"></span></span>
+      <span class="marquee-item">Genève · Suisse <span class="marquee-dot"></span></span>
+    </div>
+  </div>
+</section>
+
+<!-- ─── ABOUT ─────────────────────────────────────── -->
+<section id="about" class="section">
+  <div class="container about-grid">
+    <div class="about-left">
+      <div class="section-label reveal">
+        <div class="section-label-line"></div>
+        <span class="label">Le studio</span>
+      </div>
+      <h2 class="display display-md about-headline reveal reveal-delay-1">
+        Un regard créatif.<br>Une présence <em>qui dure.</em>
+      </h2>
+      <p class="body-lg about-body reveal reveal-delay-2">
+        THE Boost est un studio digital genevois que je dirige seule, avec passion et exigence. Je me spécialise dans la construction de présences en ligne cohérentes, impactantes et durables pour entrepreneurs, PME, hôtels et marques.
+      </p>
+      <p class="body-md reveal reveal-delay-3">
+        Mon approche allie stratégie, direction créative et maîtrise technique — pour que chaque canal digital reflète fidèlement l'identité de votre marque. Pas d'intermédiaires, un suivi direct et personnalisé.
+      </p>
+      <div class="about-stats reveal reveal-delay-4">
+        <div><div class="stat-num">50+</div><div class="stat-label">Projets accompagnés</div></div>
+        <div><div class="stat-num">5</div><div class="stat-label">Expertises clés</div></div>
+        <div><div class="stat-num">100%</div><div class="stat-label">Sur mesure</div></div>
+      </div>
+    </div>
+    <div class="about-right reveal reveal-delay-2">
+      <div class="about-visual">
+        <div class="about-card-main">
+          <div class="about-big-bubble">THE</div>
+          <div class="about-brand-name">Boost</div>
+        </div>
+        <div class="about-card-float">
+          <div class="float-tag"><span class="pill">Fondatrice</span></div>
+          <div class="float-value">Solo</div>
+          <div class="float-desc">Studio fondé & dirigé à Genève</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── SERVICES ───────────────────────────────────── -->
+<section id="services" class="section">
+  <div class="container">
+    <div class="services-header">
+      <div>
+        <div class="section-label reveal">
+          <div class="section-label-line"></div>
+          <span class="label">Ce que je fais</span>
+        </div>
+        <h2 class="display display-md reveal reveal-delay-1">Cinq expertises.<br>Un seul objectif.</h2>
+      </div>
+      <div class="services-header-right reveal reveal-delay-2">
+        <p class="body-md" style="text-align:right;max-width:320px;">Du community management à la stratégie digitale globale, j'active chaque levier de votre présence en ligne — avec précision et créativité.</p>
+        <a href="#contact" class="btn btn-outline">Discuter de mon projet</a>
+      </div>
+    </div>
+    <div class="services-grid reveal reveal-delay-1">
+      <div class="service-card">
+        <div class="service-icon"><svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div>
+        <div class="service-name">Community Management</div>
+        <p class="service-desc">Création de contenu, animation de communauté et stratégie sociale pour Instagram, LinkedIn, TikTok et Facebook. Une présence cohérente, engageante et authentique.</p>
+        <div class="service-arrow"><svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></div>
+      </div>
+      <div class="service-card">
+        <div class="service-icon"><svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg></div>
+        <div class="service-name">Création de sites web</div>
+        <p class="service-desc">Sites vitrines, e-commerce et landing pages sur mesure. Design premium, expérience utilisateur soignée et performance technique au cœur de chaque projet.</p>
+        <div class="service-arrow"><svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></div>
+      </div>
+      <div class="service-card">
+        <div class="service-icon"><svg viewBox="0 0 24 24"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg></div>
+        <div class="service-name">Création de contenu</div>
+        <p class="service-desc">Photographie, vidéo, direction artistique et copywriting. Des contenus pensés pour votre audience et adaptés à chaque plateforme.</p>
+        <div class="service-arrow"><svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></div>
+      </div>
+      <div class="service-card service-card-wide">
+        <div class="service-icon"><svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></div>
+        <div><div class="service-name">Newsletters &amp; Email Marketing</div><p class="service-desc">Conception, rédaction et envoi de campagnes email performantes. Fidélisation, acquisition et réengagement avec des outils modernes et une approche centrée sur les résultats.</p></div>
+        <div class="service-arrow" style="flex-shrink:0;align-self:center;"><svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></div>
+      </div>
+      <div class="service-card">
+        <div class="service-icon"><svg viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg></div>
+        <div class="service-name">Stratégie Digitale</div>
+        <p class="service-desc">Audit, positionnement, plan d'action et KPIs. Nous construisons une feuille de route claire pour aligner votre présence digitale avec vos objectifs business.</p>
+        <div class="service-arrow"><svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── FOUNDER ─────────────────────────────────────── -->
+<section id="founder">
+  <div class="founder-grid">
+
+    <!-- Photo column -->
+    <div class="founder-photo-col reveal">
+      <div class="founder-photo-wrap">
+        <img src="/images/founder.jpg" alt="Fondatrice de THE Boost" loading="lazy" id="founder-photo">
+        <div class="founder-bubble-deco"></div>
+        <div class="founder-badge">
+          <div class="founder-badge-name">Fondatrice &amp; Directrice</div>
+          <div class="founder-badge-role">THE Boost · Genève</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Content column -->
+    <div class="founder-content-col">
+      <div class="founder-label section-label reveal">
+        <div class="section-label-line" style="background:rgba(253,238,243,0.2);"></div>
+        <span class="label" style="color:rgba(253,238,243,0.35);">La fondatrice</span>
+      </div>
+
+      <h2 class="founder-headline reveal reveal-delay-1">
+        Derrière THE Boost,<br>
+        <em>un seul interlocuteur.</em><br>
+        Moi.
+      </h2>
+
+      <p class="founder-bio reveal reveal-delay-2">
+        J'ai créé THE Boost avec une conviction simple : <strong>les marques méritent une présence digitale à la hauteur de leur ambition.</strong> Trop souvent, la communication en ligne est bâclée, incohérente ou confiée à des agences qui ne comprennent pas vraiment l'ADN d'une marque.
+      </p>
+      <p class="founder-bio reveal reveal-delay-2">
+        Chez THE Boost, vous travaillez directement avec moi — <strong>de la stratégie à la création</strong>, du premier brief à la mise en ligne. Pas d'intermédiaires, pas de sur-promesses. Juste du travail soigné, pensé sur mesure pour vous.
+      </p>
+
+      <div class="founder-values reveal reveal-delay-3">
+        <span class="founder-value-tag">Créativité</span>
+        <span class="founder-value-tag">Exigence</span>
+        <span class="founder-value-tag">Authenticité</span>
+        <span class="founder-value-tag">Proximité</span>
+        <span class="founder-value-tag">Stratégie</span>
+        <span class="founder-value-tag">Impact</span>
+      </div>
+
+      <div class="reveal reveal-delay-3">
+        <a href="#contact" class="btn btn-primary" style="font-size:0.9rem;">Travaillons ensemble
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </a>
+      </div>
+
+      <div class="founder-signature reveal reveal-delay-4">THE Boost.</div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ─── MARQUEE DARK BAND ──────────────────────────── -->
+<div class="marquee-brands" aria-hidden="true">
+  <div class="marquee-track">
+    <span class="marquee-item">PME <span class="marquee-dot"></span></span>
+    <span class="marquee-item">Hôtellerie <span class="marquee-dot"></span></span>
+    <span class="marquee-item">Restaurants <span class="marquee-dot"></span></span>
+    <span class="marquee-item">Startups <span class="marquee-dot"></span></span>
+    <span class="marquee-item">E-commerce <span class="marquee-dot"></span></span>
+    <span class="marquee-item">Entrepreneurs <span class="marquee-dot"></span></span>
+    <span class="marquee-item">Marques premium <span class="marquee-dot"></span></span>
+    <span class="marquee-item">Artisans <span class="marquee-dot"></span></span>
+    <span class="marquee-item">Consultants <span class="marquee-dot"></span></span>
+    <span class="marquee-item">PME <span class="marquee-dot"></span></span>
+    <span class="marquee-item">Hôtellerie <span class="marquee-dot"></span></span>
+    <span class="marquee-item">Restaurants <span class="marquee-dot"></span></span>
+    <span class="marquee-item">Startups <span class="marquee-dot"></span></span>
+    <span class="marquee-item">E-commerce <span class="marquee-dot"></span></span>
+    <span class="marquee-item">Entrepreneurs <span class="marquee-dot"></span></span>
+    <span class="marquee-item">Marques premium <span class="marquee-dot"></span></span>
+    <span class="marquee-item">Artisans <span class="marquee-dot"></span></span>
+    <span class="marquee-item">Consultants <span class="marquee-dot"></span></span>
+  </div>
+</div>
+
+<!-- ─── PORTFOLIO ──────────────────────────────────── -->
+<section id="portfolio" class="section">
+  <div class="container">
+    <div class="portfolio-header">
+      <div>
+        <div class="section-label reveal"><div class="section-label-line"></div><span class="label">Nos réalisations</span></div>
+        <h2 class="display display-md reveal reveal-delay-1">Des projets qui<br><em style="font-style:italic;color:var(--rose);">parlent d'eux-mêmes.</em></h2>
+      </div>
+      <a href="#contact" class="btn btn-outline reveal reveal-delay-2">Voir tous les projets</a>
+    </div>
+    <div class="portfolio-grid reveal reveal-delay-1">
+      <div class="project-card"><div class="project-bg"></div><div class="project-mock"><div class="project-mock-inner">A.</div></div><div class="project-overlay"></div><div class="project-info"><div class="project-category">Community Management · Hôtellerie</div><div class="project-name">Votre projet ici</div></div></div>
+      <div class="project-card"><div class="project-bg"></div><div class="project-mock"><div class="project-mock-inner">B.</div></div><div class="project-overlay"></div><div class="project-info"><div class="project-category">Création Web · Restaurant</div><div class="project-name">Votre projet ici</div></div></div>
+      <div class="project-card"><div class="project-bg"></div><div class="project-mock" style="opacity:0.5;"><div class="project-mock-inner">C.</div></div><div class="project-overlay"></div><div class="project-info"><div class="project-category">Stratégie Digitale · Startup</div><div class="project-name">Votre projet ici</div></div></div>
+      <div class="project-card"><div class="project-bg"></div><div class="project-mock"><div class="project-mock-inner">D.</div></div><div class="project-overlay"></div><div class="project-info"><div class="project-category">Email Marketing · E-commerce</div><div class="project-name">Votre projet ici</div></div></div>
+    </div>
+    <div class="portfolio-notice reveal reveal-delay-2">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#C4275A" stroke-width="1.5" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>
+      <p><strong>Section portfolio en attente de vos réalisations.</strong> Envoyez-moi vos projets (visuels, descriptions, clients) et je les intégrerai dans cette section avec soin.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ─── MARQUEE QUOTES ─────────────────────────────── -->
+<div class="marquee-quotes" aria-hidden="true">
+  <div class="marquee-track">
+    <span class="marquee-item">"THE Boost a transformé notre présence en ligne" <span class="marquee-dot"></span></span>
+    <span class="marquee-item">"Un studio créatif d'une rare qualité" <span class="marquee-dot"></span></span>
+    <span class="marquee-item">"Résultats concrets dès les premières semaines" <span class="marquee-dot"></span></span>
+    <span class="marquee-item">"Une équipe à l'écoute et très professionnelle" <span class="marquee-dot"></span></span>
+    <span class="marquee-item">"Notre site a été entièrement repensé avec soin" <span class="marquee-dot"></span></span>
+    <span class="marquee-item">"Je recommande THE Boost sans hésitation" <span class="marquee-dot"></span></span>
+    <span class="marquee-item">"THE Boost a transformé notre présence en ligne" <span class="marquee-dot"></span></span>
+    <span class="marquee-item">"Un studio créatif d'une rare qualité" <span class="marquee-dot"></span></span>
+    <span class="marquee-item">"Résultats concrets dès les premières semaines" <span class="marquee-dot"></span></span>
+    <span class="marquee-item">"Une équipe à l'écoute et très professionnelle" <span class="marquee-dot"></span></span>
+    <span class="marquee-item">"Notre site a été entièrement repensé avec soin" <span class="marquee-dot"></span></span>
+    <span class="marquee-item">"Je recommande THE Boost sans hésitation" <span class="marquee-dot"></span></span>
+  </div>
+</div>
+
+<!-- ─── PROCESS ────────────────────────────────────── -->
+<section id="process" class="section">
+  <div class="container">
+    <div class="process-header">
+      <div class="section-label reveal" style="margin-bottom:1.5rem;"><div class="section-label-line" style="background:rgba(253,238,243,0.3);"></div><span class="label" style="color:rgba(253,238,243,0.4);">Ma méthode</span></div>
+      <h2 class="display display-md reveal reveal-delay-1" style="color:var(--white);">Une méthode <em style="font-style:italic;color:var(--rose-soft);">éprouvée</em>,<br>un suivi direct et personnel.</h2>
+    </div>
+    <div class="process-steps reveal reveal-delay-2">
+      <div class="process-step"><div class="process-num">01</div><div class="process-step-name">Découverte</div><p class="process-step-desc">Audit de votre présence actuelle, compréhension de vos objectifs et de votre audience. Je prends le temps d'apprendre à connaître votre marque avant de proposer quoi que ce soit.</p></div>
+      <div class="process-step"><div class="process-num">02</div><div class="process-step-name">Stratégie</div><p class="process-step-desc">Définition d'une feuille de route sur mesure, avec des actions concrètes, des canaux adaptés et des KPIs mesurables. Validée ensemble avant toute action.</p></div>
+      <div class="process-step"><div class="process-num">03</div><div class="process-step-name">Création</div><p class="process-step-desc">Direction artistique, production de contenus, développement et mise en ligne. Chaque livrable est soigné et validé avec vous avant publication.</p></div>
+      <div class="process-step"><div class="process-num">04</div><div class="process-step-name">Suivi &amp; Croissance</div><p class="process-step-desc">Analyse des performances, ajustements continus et reporting mensuel. Je reste votre interlocutrice directe à chaque étape, sans intermédiaire.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── TESTIMONIALS ───────────────────────────────── -->
+<section id="testimonials" class="section">
+  <div class="container">
+    <div class="testimonials-header">
+      <div class="section-label reveal" style="justify-content:center;margin-bottom:1rem;"><div class="section-label-line"></div><span class="label">Ce qu'ils en disent</span><div class="section-label-line"></div></div>
+      <h2 class="display display-md reveal reveal-delay-1">La confiance se<br><em>construit projet après projet.</em></h2>
+    </div>
+    <div class="testimonials-grid">
+      <div class="testimonial-card reveal"><div class="testimonial-quote-mark">"</div><p class="testimonial-text">THE Boost a su capter l'essence de notre établissement pour en faire une présence Instagram cohérente et qualitative. Le résultat a dépassé nos attentes.</p><div class="testimonial-author"><div class="author-avatar">S.M</div><div><div class="author-name">Sophie M.</div><div class="author-role">Directrice, Hôtel — Genève</div></div></div></div>
+      <div class="testimonial-card reveal reveal-delay-1"><div class="testimonial-quote-mark">"</div><p class="testimonial-text">Mon site a été entièrement repensé par THE Boost. Elle comprend vraiment les enjeux business et livre un travail créatif de grande qualité, toujours dans les délais.</p><div class="testimonial-author"><div class="author-avatar">T.R</div><div><div class="author-name">Thomas R.</div><div class="author-role">Fondateur, Startup — Lausanne</div></div></div></div>
+      <div class="testimonial-card reveal reveal-delay-2"><div class="testimonial-quote-mark">"</div><p class="testimonial-text">La stratégie email mise en place a généré un véritable impact sur notre fidélisation client. Un partenariat que je recommande sans hésitation.</p><div class="testimonial-author"><div class="author-avatar">A.B</div><div><div class="author-name">Alice B.</div><div class="author-role">Responsable Marketing, PME</div></div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── CTA BAND ───────────────────────────────────── -->
+<section id="cta-band">
+  <div class="cta-band-blob cta-band-blob-1"></div>
+  <div class="cta-band-blob cta-band-blob-2"></div>
+  <div class="container cta-band-inner">
+    <div class="cta-band-text reveal">
+      <h2 class="display display-md">Prêt à donner une<br><em>nouvelle dimension</em><br>à votre marque ?</h2>
+    </div>
+    <div class="cta-band-action reveal reveal-delay-2">
+      <a href="#contact" class="btn-white">Démarrer un projet <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+      <p class="cta-email"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.7)" stroke-width="1.5" stroke-linecap="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg> hello@theboost.ch</p>
+    </div>
+  </div>
+</section>
+
+<!-- ─── CONTACT ────────────────────────────────────── -->
+<section id="contact" class="section">
+  <div class="container contact-grid">
+    <div class="contact-left">
+      <div class="section-label reveal"><div class="section-label-line"></div><span class="label">Contact</span></div>
+      <h2 class="display display-sm reveal reveal-delay-1">Parlons de votre<br><em>projet ensemble.</em></h2>
+      <p class="body-md contact-body reveal reveal-delay-2">Vous avez un projet, une idée ou simplement des questions ? Décrivez-nous votre situation et nous vous répondons sous 48h.</p>
+      <div class="contact-info-item reveal reveal-delay-2"><div class="contact-icon"><svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.92 12 19.79 19.79 0 0 1 1.84 3.42 2 2 0 0 1 3.82 1h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 8.91a16 16 0 0 0 6 6l.98-.98a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg></div><div><div class="contact-info-label">Téléphone</div><div class="contact-info-value">+41 (0)XX XXX XX XX</div></div></div>
+      <div class="contact-info-item reveal reveal-delay-3"><div class="contact-icon"><svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></div><div><div class="contact-info-label">Email</div><div class="contact-info-value">hello@theboost.ch</div></div></div>
+      <div class="contact-info-item reveal reveal-delay-4"><div class="contact-icon"><svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></div><div><div class="contact-info-label">Localisation</div><div class="contact-info-value">Genève, Suisse</div></div></div>
+    </div>
+    <div class="reveal reveal-delay-2">
+      <form class="contact-form" onsubmit="handleSubmit(event)">
+        <div class="form-row">
+          <div class="form-group"><label class="form-label" for="fname">Prénom</label><input class="form-input" type="text" id="fname" placeholder="Sophie" required></div>
+          <div class="form-group"><label class="form-label" for="lname">Nom</label><input class="form-input" type="text" id="lname" placeholder="Martin" required></div>
+        </div>
+        <div class="form-group"><label class="form-label" for="email">Email</label><input class="form-input" type="email" id="email" placeholder="sophie@votremarque.ch" required></div>
+        <div class="form-group"><label class="form-label" for="company">Entreprise</label><input class="form-input" type="text" id="company" placeholder="Votre marque"></div>
+        <div class="form-group"><label class="form-label" for="service">Service</label>
+          <select class="form-select" id="service">
+            <option value="">Sélectionnez un service</option>
+            <option>Community Management</option>
+            <option>Création de site web</option>
+            <option>Newsletters & Email Marketing</option>
+            <option>Création de contenu</option>
+            <option>Stratégie Digitale</option>
+            <option>Plusieurs services</option>
+          </select>
+        </div>
+        <div class="form-group"><label class="form-label" for="message">Message</label><textarea class="form-textarea" id="message" placeholder="Décrivez votre projet..." required></textarea></div>
+        <button type="submit" class="btn btn-primary" style="align-self:flex-start;font-size:0.9rem;">Envoyer ma demande <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg></button>
+        <p class="form-note">Nous vous répondons sous 48h. Vos données sont traitées de manière confidentielle.</p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- ─── FOOTER ─────────────────────────────────────── -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <img src="/images/logo.png" alt="THE Boost" class="footer-logo-img" id="site-logo-footer" onerror="this.style.display='none';">
+        <p class="footer-brand-desc">Studio digital genevois spécialisé dans la création et le développement de présences digitales premium.</p>
+        <div class="footer-socials">
+          <div class="social-btn" title="Instagram"><svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg></div>
+          <div class="social-btn" title="LinkedIn"><svg viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg></div>
+          <div class="social-btn" title="Facebook"><svg viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg></div>
+        </div>
+      </div>
+      <div><div class="footer-col-title">Services</div><ul class="footer-links"><li><a href="#services">Community Management</a></li><li><a href="#services">Création Web</a></li><li><a href="#services">Email Marketing</a></li><li><a href="#services">Création de contenu</a></li><li><a href="#services">Stratégie Digitale</a></li></ul></div>
+      <div><div class="footer-col-title">Studio</div><ul class="footer-links"><li><a href="#about">Notre approche</a></li><li><a href="#portfolio">Réalisations</a></li><li><a href="#process">Méthode</a></li><li><a href="#testimonials">Témoignages</a></li></ul></div>
+      <div><div class="footer-col-title">Contact</div><ul class="footer-links"><li><a href="mailto:hello@theboost.ch">hello@theboost.ch</a></li><li><a href="#contact">Démarrer un projet</a></li><li style="color:rgba(255,255,255,0.3);font-size:0.875rem;margin-top:0.5rem;">Genève, Suisse</li></ul></div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2025 <span style="color:var(--rose);">THE Boost</span>. Tous droits réservés.</span>
+      <span>Designed with <span style="color:var(--rose);">♥</span> à Genève</span>
+      <a href="#">Politique de confidentialité</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+// ── Custom cursor
+const dot  = document.getElementById('cursorDot');
+const ring = document.getElementById('cursorRing');
+let mx = 0, my = 0, rx = 0, ry = 0;
+document.addEventListener('mousemove', e => { mx = e.clientX; my = e.clientY; dot.style.transform = `translate(${mx}px,${my}px) translate(-50%,-50%)`; });
+(function animRing(){ rx += (mx - rx) * 0.12; ry += (my - ry) * 0.12; ring.style.transform = `translate(${rx}px,${ry}px) translate(-50%,-50%)`; requestAnimationFrame(animRing); })();
+document.querySelectorAll('a,button,.service-card,.project-card').forEach(el => {
+  el.addEventListener('mouseenter', () => { dot.style.width='14px'; dot.style.height='14px'; ring.style.width='48px'; ring.style.height='48px'; ring.style.borderColor='rgba(196,39,90,0.6)'; });
+  el.addEventListener('mouseleave', () => { dot.style.width='8px'; dot.style.height='8px'; ring.style.width='32px'; ring.style.height='32px'; ring.style.borderColor='rgba(196,39,90,0.4)'; });
+});
+
+// ── NAV scroll
+const navbar = document.getElementById('navbar');
+window.addEventListener('scroll', () => { navbar.classList.toggle('scrolled', window.scrollY > 40); }, { passive: true });
+
+// ── Mobile menu
+const hamburger = document.getElementById('hamburger');
+const mobileMenu = document.getElementById('mobileMenu');
+let menuOpen = false;
+hamburger.addEventListener('click', () => {
+  menuOpen = !menuOpen;
+  mobileMenu.classList.toggle('open', menuOpen);
+  document.body.style.overflow = menuOpen ? 'hidden' : '';
+  const spans = hamburger.querySelectorAll('span');
+  if (menuOpen) { spans[0].style.cssText='transform:rotate(45deg) translate(5px,5px)'; spans[1].style.cssText='opacity:0'; spans[2].style.cssText='transform:rotate(-45deg) translate(5px,-5px)'; }
+  else { spans.forEach(s => s.style.cssText = ''); }
+});
+document.querySelectorAll('.mobile-link').forEach(link => {
+  link.addEventListener('click', () => { menuOpen=false; mobileMenu.classList.remove('open'); document.body.style.overflow=''; hamburger.querySelectorAll('span').forEach(s=>s.style.cssText=''); });
+});
+
+// ── Scroll reveal
+const revealObserver = new IntersectionObserver(entries => {
+  entries.forEach(entry => { if (entry.isIntersecting) entry.target.classList.add('visible'); });
+}, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+// ── Form submit
+function handleSubmit(e) {
+  e.preventDefault();
+  const btn = e.target.querySelector('button[type="submit"]');
+  const orig = btn.innerHTML;
+  btn.innerHTML = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg> Message envoyé !';
+  btn.style.background = '#2D9C5A';
+  btn.disabled = true;
+  setTimeout(() => { btn.innerHTML=orig; btn.style.background=''; btn.disabled=false; e.target.reset(); }, 4000);
+}
+
+// ── Scroll spy nav
+const sections = document.querySelectorAll('section[id]');
+const navLinks = document.querySelectorAll('.nav-links a');
+new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      const id = entry.target.id;
+      navLinks.forEach(a => { a.style.color = a.getAttribute('href')==='#'+id ? 'var(--rose)' : ''; });
+    }
+  });
+}, { threshold: 0.4 }).observe && sections.forEach(s => new IntersectionObserver(entries => {
+  entries.forEach(e => { if(e.isIntersecting) navLinks.forEach(a => { a.style.color = a.getAttribute('href')==='#'+s.id ? 'var(--rose)' : ''; }); });
+}, { threshold: 0.4 }).observe(s));
+
+// ── Marquee pause on hover (all tracks)
+document.querySelectorAll('.marquee-track').forEach(track => {
+  track.addEventListener('mouseenter', () => track.style.animationPlayState = 'paused');
+  track.addEventListener('mouseleave', () => track.style.animationPlayState = 'running');
+});
+</script>
+
+<script>
+// ── Synchronisation automatique du contenu géré par le CMS ──
+// Ce script va chercher le logo, les textes et la photo modifiés
+// par le client dans l'espace d'administration, et les applique
+// partout sur le site automatiquement.
+fetch('/content/site.json')
+  .then(res => res.json())
+  .then(data => {
+    if (data.logo) {
+      document.querySelectorAll('#site-logo-nav, #site-logo-hero, #site-logo-footer')
+        .forEach(img => { img.src = data.logo; });
+    }
+    if (data.hero_title) {
+      const heroSerif = document.querySelector('.hero-headline .line-serif');
+      if (heroSerif) heroSerif.textContent = data.hero_title.split(',')[0] || heroSerif.textContent;
+    }
+    if (data.hero_subtitle) {
+      const heroSub = document.querySelector('.hero-sub');
+      if (heroSub) heroSub.textContent = data.hero_subtitle;
+    }
+    if (data.email) {
+      document.querySelectorAll('.contact-info-value, .cta-email').forEach(el => {
+        if (el.textContent.includes('@')) el.textContent = data.email;
+      });
+    }
+  })
+  .catch(() => { /* Fichier pas encore présent au premier chargement, on garde les valeurs par défaut */ });
+
+fetch('/content/founder.json')
+  .then(res => res.json())
+  .then(data => {
+    if (data.photo) {
+      const founderImg = document.querySelector('#founder-photo');
+      if (founderImg) founderImg.src = data.photo;
+    }
+    if (data.bio) {
+      const bios = document.querySelectorAll('.founder-bio');
+      if (bios[0]) bios[0].innerHTML = data.bio;
+    }
+  })
+  .catch(() => {});
+</script>
+</body>
+</html>

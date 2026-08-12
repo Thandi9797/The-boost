@@ -1,0 +1,61 @@
+backend:
+  name: git-gateway
+  branch: main
+
+publish_mode: simple
+media_folder: "images"
+public_folder: "/images"
+
+# ─── C'est ici que le client verra ses champs modifiables ───
+
+collections:
+
+  # 1. Contenu general du site (textes, logo)
+  - name: "site"
+    label: "Mon site"
+    files:
+      - name: "general"
+        label: "Informations generales"
+        file: "content/site.json"
+        fields:
+          - { label: "Logo (image)", name: "logo", widget: "image" }
+          - { label: "Titre principal (hero)", name: "hero_title", widget: "string" }
+          - { label: "Sous-titre (hero)", name: "hero_subtitle", widget: "text" }
+          - { label: "Email de contact", name: "email", widget: "string" }
+          - { label: "Telephone", name: "phone", widget: "string" }
+          - { label: "Ville", name: "city", widget: "string" }
+
+  # 2. La photo de la fondatrice
+  - name: "founder"
+    label: "Ma presentation"
+    files:
+      - name: "founder"
+        label: "Photo et texte"
+        file: "content/founder.json"
+        fields:
+          - { label: "Photo", name: "photo", widget: "image" }
+          - { label: "Titre", name: "title", widget: "string" }
+          - { label: "Texte de presentation", name: "bio", widget: "text" }
+
+  # 3. Le portfolio - le client peut ajouter/modifier/supprimer des projets
+  - name: "portfolio"
+    label: "Mes realisations"
+    folder: "content/portfolio"
+    create: true
+    slug: "{{slug}}"
+    fields:
+      - { label: "Nom du projet", name: "title", widget: "string" }
+      - { label: "Categorie", name: "category", widget: "string" }
+      - { label: "Image", name: "image", widget: "image" }
+      - { label: "Description", name: "description", widget: "text", required: false }
+
+  # 4. Les temoignages clients
+  - name: "testimonials"
+    label: "Temoignages"
+    folder: "content/testimonials"
+    create: true
+    slug: "{{slug}}"
+    fields:
+      - { label: "Texte du temoignage", name: "quote", widget: "text" }
+      - { label: "Nom", name: "name", widget: "string" }
+      - { label: "Role / Entreprise", name: "role", widget: "string" }
